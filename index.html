@@ -1,714 +1,564 @@
 <!DOCTYPE html>
-<!--[if IE 8 ]><html class="no-js oldie ie8" lang="en"> <![endif]-->
-<!--[if IE 9 ]><html class="no-js oldie ie9" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><!--><html class="no-js" lang="en"> <!--<![endif]-->
+<html lang="en">
 <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quang Dang · Android Software Engineer</title>
+  <meta name="description" content="Quang Dang, Android software engineer in New York focused on camera, rendering and performance.">
+  <meta name="author" content="Quang Dang">
+  <meta property="og:title" content="Quang Dang · Android Software Engineer">
+  <meta property="og:description" content="Android software engineer in New York focused on camera, rendering and performance.">
+  <meta property="og:image" content="https://quang-dang.github.io/me/images/logo1.png">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="icon" type="image/png" href="images/logo1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --surface-2: #eef1f7;
+      --text: #0f172a;
+      --muted: #5b6477;
+      --border: #e3e7ef;
+      --accent: #3ddc84;
+      --accent-ink: #0b7a43;
+      --accent-2: #6d7cff;
+      --hero-bg: #0b1020;
+      --hero-text: #e8ecf6;
+      --hero-muted: #9aa4bd;
+      --radius: 16px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+      --max: 1080px;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1020;
+        --surface: #121a2e;
+        --surface-2: #18223a;
+        --text: #e8ecf6;
+        --muted: #9aa4bd;
+        --border: #24304d;
+        --accent-ink: #3ddc84;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img, video { max-width: 100%; display: block; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-   <!--- basic page needs
-   ================================================== -->
-   <meta charset="utf-8">
-	<title>Quang Dang</title>
-	<meta name="description" content="Quang Dang's personal website">  
-	<meta name="author" content="Quang Dang">
+    /* Nav */
+    .nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 10;
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      background: rgba(11, 16, 32, .72);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+    .nav ul a {
+      color: var(--hero-muted); text-decoration: none; font-size: 15px; font-weight: 500;
+      padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s;
+    }
+    .nav ul a:hover, .nav ul a.active { color: #fff; background: rgba(255, 255, 255, .08); }
 
-   <!-- mobile specific metas
-   ================================================== -->
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--hero-bg); color: var(--hero-text);
+      padding: 160px 0 120px;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: -40% -20% auto auto; width: 720px; height: 720px;
+      background: radial-gradient(closest-side, rgba(61, 220, 132, .28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto auto -50% -15%; width: 640px; height: 640px;
+      background: radial-gradient(closest-side, rgba(109, 124, 255, .25), transparent 70%);
+      pointer-events: none;
+    }
+    .hero .grid-bg {
+      position: absolute; inset: 0; pointer-events: none; opacity: .35;
+      background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 13px; letter-spacing: .04em;
+      color: var(--accent); background: rgba(61, 220, 132, .1); border: 1px solid rgba(61, 220, 132, .25);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .hero h1 { font-size: clamp(42px, 6.4vw, 74px); line-height: 1.05; letter-spacing: -.035em; margin: 22px 0 18px; font-weight: 800; }
+    .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lede { font-size: 19px; color: var(--hero-muted); max-width: 560px; margin: 0 0 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+      padding: 12px 20px; border-radius: 10px; transition: transform .15s, background .15s, border-color .15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #062a17; }
+    .btn-primary:hover { background: #5be59a; }
+    .btn-ghost { color: var(--hero-text); border: 1px solid rgba(255, 255, 255, .18); }
+    .btn-ghost:hover { border-color: rgba(255, 255, 255, .4); }
+    .btn svg { width: 18px; height: 18px; }
+    .portrait { justify-self: end; position: relative; }
+    .portrait img {
+      width: 300px; height: 300px; object-fit: cover; border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 30px 60px rgba(0, 0, 0, .45);
+    }
+    .portrait .badge {
+      position: absolute; left: -28px; bottom: 28px;
+      background: rgba(18, 26, 46, .92); border: 1px solid rgba(255, 255, 255, .1);
+      padding: 10px 14px; border-radius: 12px; font-size: 14px; color: var(--hero-text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    .portrait .badge small { display: block; color: var(--hero-muted); font-size: 12px; }
 
- 	<!-- CSS
-   ================================================== -->
-   <link rel="stylesheet" href="css/base.css">  
-   <link rel="stylesheet" href="css/main.css">
-   <link rel="stylesheet" href="css/vendor.css">     
+    /* Sections */
+    section.block { padding: 96px 0; }
+    section.tight { padding-top: 24px; }
+    .section-head { margin-bottom: 40px; }
+    .kicker { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); letter-spacing: .06em; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.15; margin: 8px 0 0; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 
-   <!-- script
-   ================================================== -->   
-	<script src="js/modernizr.js"></script>
-	<script src="js/pace.min.js"></script>
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+    .about-grid .card { padding: 32px; }
+    .about-grid p { margin: 0 0 16px; color: var(--muted); }
+    .about-grid p.big { font-size: 20px; color: var(--text); line-height: 1.55; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .fact { background: var(--surface-2); border-radius: 12px; padding: 14px 16px; }
+    .fact b { display: block; font-size: 22px; letter-spacing: -.02em; }
+    .fact span { font-size: 13px; color: var(--muted); line-height: 1.4; display: block; }
+    .skill-group + .skill-group { margin-top: 20px; }
+    .skill-group h3 { font-size: 13px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); }
 
-   <!-- favicons
-	================================================== -->
-	<link rel="icon" type="image/png" href="images/logo1.png">
+    /* Experience */
+    .timeline { display: grid; gap: 20px; }
+    .job { display: grid; grid-template-columns: 190px 1fr; gap: 28px; padding: 28px 32px; }
+    .when { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .job .when { padding-top: 4px; }
+    .now { display: inline-block; margin-top: 8px; color: var(--accent-ink); background: rgba(61, 220, 132, .14); padding: 2px 8px; border-radius: 6px; }
+    .job h3 { margin: 0; font-size: 21px; letter-spacing: -.015em; }
+    .org { color: var(--accent-ink); font-weight: 600; margin: 2px 0 12px; }
+    .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    .job li { margin: 6px 0; }
+    .job li::marker { color: var(--accent-ink); }
+    .project { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--border); }
+    .org + .project { margin-top: 4px; padding-top: 0; border-top: 0; }
+    .project h4 { margin: 0 0 4px; font-size: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .project h4 small { font-weight: 500; color: var(--muted); font-size: 13px; font-family: var(--mono); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tags span { font-size: 12px; font-family: var(--mono); color: var(--muted); background: var(--surface-2); padding: 3px 8px; border-radius: 6px; }
 
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .edu .card { padding: 24px 28px; }
+    .edu h3 { margin: 4px 0 0; font-size: 18px; }
+    .edu .org { margin-bottom: 8px; }
+    .edu p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .proj { overflow: hidden; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .proj:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,.06), 0 18px 40px rgba(15,23,42,.12); }
+    .proj .media { aspect-ratio: 16 / 10; background: var(--surface-2); overflow: hidden; border-bottom: 1px solid var(--border); }
+    .proj .media img, .proj .media video { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .proj .body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .proj .type { font-family: var(--mono); font-size: 12px; color: var(--accent-ink); text-transform: uppercase; letter-spacing: .05em; }
+    .proj h3 { margin: 6px 0 8px; font-size: 19px; letter-spacing: -.01em; }
+    .proj p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; text-decoration: none;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border); transition: border-color .15s;
+    }
+    .links a:hover { border-color: var(--accent-ink); }
+    .links a.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    /* Contact */
+    .contact { text-align: center; padding: 64px 32px; position: relative; overflow: hidden; background: var(--hero-bg); color: var(--hero-text); border-color: transparent; }
+    .contact::before {
+      content: ""; position: absolute; inset: -60% 20% auto 20%; height: 420px;
+      background: radial-gradient(closest-side, rgba(61, 220, 132, .22), transparent 70%);
+    }
+    .contact > * { position: relative; }
+    .contact .kicker { color: var(--accent); }
+    .contact h2 { font-size: clamp(30px, 4vw, 44px); letter-spacing: -.025em; margin: 10px 0 12px; }
+    .contact p { color: var(--hero-muted); margin: 0 auto 28px; max-width: 520px; }
+    .contact .actions { justify-content: center; }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    /* Reveal on scroll */
+    .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .proj { transition: none; }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero { padding: 120px 0 80px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .portrait { justify-self: start; order: -1; }
+      .portrait img { width: 120px; height: 120px; border-radius: 24px; }
+      .portrait .badge { display: none; }
+      .about-grid, .edu { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: 1fr 1fr; }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .nav ul { display: none; }
+      section.block { padding: 72px 0; }
+      section.tight { padding-top: 16px; }
+      .projects { grid-template-columns: 1fr; }
+      .job, .about-grid .card { padding: 24px; }
+    }
+  </style>
 </head>
-
-<body id="top">
-
-	<!-- header 
-   ================================================== -->
-   <header>   	
-   	<div class="row">
-
-   		<div class="top-bar">
-   			<a class="menu-toggle" href="#"><span>Menu</span></a>
-
-	   		<div class="logo">
-		         <a href="#intro">QD</a>
-		      </div>		      
-
-		   	<nav id="main-nav-wrap">
-					<ul class="main-navigation">
-						<li class="current"><a class="smoothscroll"  href="#intro" title="">Home</a></li>
-						<li><a class="smoothscroll"  href="#about" title="">About</a></li>
-						<li><a class="smoothscroll"  href="#resume" title="">Resume</a></li>
-						<li><a class="smoothscroll"  href="#portfolio" title="">Portfolio</a></li>				
-						<li><a class="smoothscroll"  href="#contact" title="">Contact</a></li>			
-					</ul>
-				</nav>    		
-   		</div> <!-- /top-bar --> 
-   		
-   	</div> <!-- /row --> 		
-   </header> <!-- /header -->
-
-	<!-- intro section
-   ================================================== -->
-   <section id="intro">   
-
-   	<div class="intro-overlay"></div>	
-
-   	<div class="intro-content">
-   		<div class="row">
-
-   			<div class="col-twelve">
-				<img src="images/logo1.png" width="200vw"alt="Profile Picture">
-	   			<h5>Hello, World.</h5>
-	   			<h1>I'm Quang Dang</h1>
-
-	   			<p class="intro-position">
-	   				<span>Android Software Engineer</span>
-	   			</p>
-
-	   			<a class="button stroke smoothscroll" href="#about" title="">More About Me</a>
-
-	   		</div>  
-   			
-   		</div>   		 		
-   	</div> <!-- /intro-content --> 
-
-   	<ul class="intro-social">        
-         <li><a href="https://github.com/quang-dang" target="_blank"><i class="fa fa-github"></i></a></li>
-      </ul> <!-- /intro-social -->      	
-
-   </section> <!-- /intro -->
-
-
-   <!-- about section
-   ================================================== -->
-   <section id="about">  
-
-   	<div class="row section-intro">
-   		<div class="col-twelve">
-
-   			<h5>About</h5>
-   			<h1>Let me introduce myself.</h1>
-
-   			<div class="intro-info">
-
-   				<img src="images/profile.jpg" alt="Profile Picture">
-
-   				<p class="lead">I am passionate about leveraging technology to change the world one step at a time, 
-					from automating daily tasks to help people focus on what matters, to building new systems to enable new workflows.</p>
-   			</div>   			
-
-   		</div>   		
-   	</div> <!-- /section-intro -->
-
-   	<div class="row about-content">
-
-   		<div class="col-six tab-full">
-
-   			<h3>Profile</h3>
-   			<p>I am an Android software engineer focused on camera, rendering and performance work, with experience across big tech companies and enterprise IT.</p>
-
-   			<ul class="info-list">
-   				<li>
-   					<strong>Fullname:</strong>
-   					<span>Quang Dang</span>
-   				</li>
-   				<li>
-   					<strong>Job:</strong>
-   					<span>Android Software Engineer</span>
-   				</li>
-   				<li>
-   					<strong>Website:</strong>
-   					<span>www.quang-dang.github.io/me</span>
-   				</li>
-   				<li>
-   					<strong>Email:</strong>
-   					<span>quangwdang@gmail.com</span>
-   				</li>
-
-   			</ul> <!-- /info-list -->
-
-   		</div>
-
-   		<div class="col-six tab-full">
-
-   			<h3>Skills</h3>
-   			<p>On top of these skills, I am also a fast learner. </p>
-
-			   <ul class="info-list">
-				<li>
-					<strong>Android:</strong>
-					<span>Jetpack Compose, Camera2, Android SDK, AOSP, AIDL, SQLite, Gradle</span>
-				</li>
-				<li>
-					<strong>Languages:</strong>
-					<span>Kotlin, Java, Python, TypeScript, JavaScript, Hack, C#, SQL</span>
-				</li>
-				<li>
-					<strong>Backend and Practices:</strong>
-					<span>AWS (CDK, DynamoDB), Azure Cosmos DB, GraphQL, SDK development, performance optimization, A/B testing</span>
-				</li>
-
-			</ul> <!-- /info-list -->		
-
-   		</div>
-
-   	</div>
-
-   	<div class="row button-section">
-   		<div class="col-twelve">
-   			<a href="#contact" title="Hire Me" class="button stroke smoothscroll">Contact</a>
-   		</div>   		
-   	</div>
-
-   </section> <!-- /process-->    
-
-
-   <!-- resume Section
-   ================================================== -->
-	<section id="resume" class="grey-section">
-
-		<div class="row section-intro">
-   		<div class="col-twelve">
-
-   			<h5>Resume</h5>
-   			<h1>More of my credentials.</h1>
-   		</div>   		
-   	</div> <!-- /section-intro--> 
-
-   	<div class="row resume-timeline">
-
-   		<div class="col-twelve resume-header">
-
-   			<h2>Work Experience</h2>
-
-   		</div> <!-- /resume-header -->
-
-   		<div class="col-twelve">
-
-   			<div class="timeline-wrap">
-				<div class="timeline-block">
-
-					<div class="timeline-ico">
-						<i class="fa fa-briefcase"></i>
-					</div>
-
-					<div class="timeline-header">
-						<h3>Software Engineer, Android</h3>
-						<p>March 2026 - Present</p>
-					</div>
-
-					<div class="timeline-content">
-						<h4>Airtable</h4>
-				 </div>
-
-				</div> <!-- /timeline-block -->
-				<div class="timeline-block">
-
-					<div class="timeline-ico">
-						<i class="fa fa-briefcase"></i>
-					</div>
-
-					<div class="timeline-header">
-						<h3>Senior Android Software Engineer</h3>
-						<p>June 2021 - December 2025</p>
-					</div>
-
-					<div class="timeline-content">
-						<h4>Meta</h4>
-						<p><strong>AI Glasses Integrations</strong> (April 2025 - December 2025)</p>
-						<p>Led a Jetpack Compose virtual display manager that renders Strava and Garmin fitness overlays onto photos and videos in the Meta AI app.</p>
-						<p>Cut workout-media loading latency by 90% by redesigning the caching strategy and batching SQLite queries.</p>
-						<p>Built deterministic Android E2E test infrastructure with custom Jest plugins, improving test reliability and CI signal.</p>
-						<p><strong>Codec Avatar Platform</strong> (January 2024 - March 2025)</p>
-						<p>Tech lead for the Android Codec Avatar client, delivering prototypes for real-time avatars on 2D surfaces and inside third-party apps on Oculus Quest.</p>
-						<p>Architected a low-latency Camera2 and Jetpack Compose rendering framework that lets external developers embed avatars in Android apps.</p>
-						<p>Designed a Codec Avatars Camera Service with Android, hardware and platform teams, rendering avatars through AOSP hardware abstraction layers using AIDL.</p>
-						<p><strong>Facebook Lite Creation</strong> (June 2021 - December 2023, Senior Software Engineer)</p>
-						<p>Shipped multiple 0 to 1 photo and video creation features for feed, stories and reels, built for users in emerging markets on constrained networks.</p>
-						<p>Led the Android 14 migration for granular media permissions, keeping compliance while minimizing user friction.</p>
-						<p>Recognized in the top 1% of Meta's Privacy Program (2023).</p>
-				 </div>
-
-				</div> <!-- /timeline-block -->
-				<div class="timeline-block">
-
-					<div class="timeline-ico">
-						<i class="fa fa-briefcase"></i>
-					</div>
-
-					<div class="timeline-header">
-						<h3>Software Development Engineer II</h3>
-						<p>October 2020 - May 2021</p>
-					</div>
-
-					<div class="timeline-content">
-						<h4>Amazon, Just Walk Out</h4>
-						<p>Built low-latency Java backend services for fraud detection in cashierless stores, including GDPR and Strong Customer Authentication compliance for the European launch.</p>
-						<p>Tech stack: Java, AWS, DynamoDB</p>
-				 </div>
-
-				</div> <!-- /timeline-block -->
-   				<div class="timeline-block">
-
-	   				<div class="timeline-ico">
-	   					<i class="fa fa-briefcase"></i>
-	   				</div>
-
-	   				<div class="timeline-header">
-	   					<h3>Software Engineer</h3>
-	   					<p>July 2018 - July 2020</p>
-	   				</div>
-
-	   				<div class="timeline-content">
-	   					<h4>Chevron, Downstream Chemicals IT</h4>
-	   					<p>Built .NET MVC and NativeScript/Angular apps that digitized workflows at four U.S. refineries, cutting load times 60% and data-fetch times 70%.</p>
-						<p>Utilized Agile methodology in a Scrum team to develop product features through rapid iterations.</p>
-						<p>Technologies leveraged: .NET MVC, NativeScript with Angular, REST API, NoSQL, Azure.</p>
-					</div>
-
-	   			</div> <!-- /timeline-block -->
-
-	   			<div class="timeline-block">
-
-	   				<div class="timeline-ico">
-	   					<i class="fa fa-briefcase"></i>
-	   				</div>
-
-	   				<div class="timeline-header">
-	   					<h3>Operations Lead</h3>
-	   					<p>May 2013 - June 2018</p>
-	   				</div>
-
-	   				<div class="timeline-content">
-	   					<h4>Disneyland Resort</h4>
-						   <p>Managed the daily operations of 6 to 9 quick-service restaurants across different theme lands.</p>
-						   <p>Managed cross-functional teams to deliver exceptional guest service that exceeded guests’ expectations.</p>
-	   				</div>
-
-	   			</div> <!-- /timeline-block -->
-
-   			</div> <!-- /timeline-wrap -->   			
-
-   		</div> <!-- /col-twelve -->
-   		
-   	</div> <!-- /resume-timeline -->
-   	
-   	<div class="row resume-timeline">
-
-   		<div class="col-twelve resume-header">
-
-   			<h2>Education</h2>
-
-   		</div> <!-- /resume-header -->
-
-   		<div class="col-twelve">
-
-   			<div class="timeline-wrap">
-
-   				<div class="timeline-block">
-
-	   				<div class="timeline-ico">
-	   					<i class="fa fa-graduation-cap"></i>
-	   				</div>
-
-	   				<div class="timeline-header">
-	   					<h3>B.S. Electrical Engineering</h3>
-	   					<p> August 2015 - June 2018</p>
-	   				</div>
-
-	   				<div class="timeline-content">
-	   					<h4>University of Southern California</h4>
-						<p>Electrical engineering courses with focus on embedded system</p>
-	   				</div>
-
-	   			</div> <!-- /timeline-block -->
-
-	   			<div class="timeline-block">
-
-	   				<div class="timeline-ico">
-	   					<i class="fa fa-graduation-cap"></i>
-	   				</div>
-
-	   				<div class="timeline-header">
-	   					<h3>Summer Venture in Management Program</h3>
-	   					<p>June 2017</p>
-	   				</div>
-
-	   				<div class="timeline-content">
-	   					<h4>Harvard Business School</h4>
-	   					<p>Selected as one of 168 students nationwide for a one-week business educational residential program
-							based on demonstrated leadership and academic achievement.</p>
-						<p>Studied and discussed 14 business cases on topics including creative industries marketing,
-							entrepreneurship, human capital strategy, and national economic policy.</p>
-	   				</div>
-
-	   			</div> <!-- /timeline-block -->
-
-   			</div> <!-- /timeline-wrap -->   			
-
-   		</div> <!-- /col-twelve -->
-   		
-   	</div> <!-- /resume-timeline -->
-		
-	</section> <!-- /features -->
-
-
-	<!-- Portfolio Section
-   ================================================== -->
-	<section id="portfolio">
-
-		<div class="row section-intro">
-   		<div class="col-twelve">
-
-   			<h5>Portfolio</h5>
-   			<h1>Check Out Some of My Works.</h1>
-
-   		</div>   		
-   	</div> <!-- /section-intro--> 
-
-   	<div class="row portfolio-content">
-
-   		<div class="col-twelve">
-
-   			<!-- portfolio-wrapper -->
-	         <div id="folio-wrapper" class="block-1-2 block-mob-full stack">
-				<div class="bgrid folio-item">
-					<div class="item-wrap">
-					   <img src="images/portfolio/wordleHelper.mp4" alt="Wordle Helper Project">
-					   <a href="#modal-06" class="overlay">	                  	           
-						  <div class="folio-item-table">
-							  <div class="folio-item-cell">
-										 <h3 class="folio-title">Wordle Helper</h3>	     					    
-										   <span class="folio-types">
-											   Web Development
-										 </span>
-								</div>	                      	
-						  </div>                    
-					   </a>
-					</div>	               
-				</div> <!-- /folio-item -->
-				<div class="bgrid folio-item">
-					<div class="item-wrap">
-					   <img src="images/portfolio/sudokuSolver.mp4" alt="Sudoku Solver Project">
-					   <a href="#modal-05" class="overlay">	                  	           
-						  <div class="folio-item-table">
-							  <div class="folio-item-cell">
-										 <h3 class="folio-title">Sudoku Solver</h3>	     					    
-										   <span class="folio-types">
-											   Web Development
-										 </span>
-								</div>	                      	
-						  </div>                    
-					   </a>
-					</div>	               
-				</div> <!-- /folio-item -->
-
-	         	<div class="bgrid folio-item">
-	               <div class="item-wrap">
-	               	<img src="images/portfolio/sudoku.png" alt="Sudoku Project">
-	                  <a href="#modal-01" class="overlay">	                  	           
-	                     <div class="folio-item-table">
-	                     	<div class="folio-item-cell">
-		     					       <h3 class="folio-title">Sudoku</h3>	     					    
-		     					    	 <span class="folio-types">
-		     					       	  Web Development
-		     					       </span>
-		     					   </div>	                      	
-	                     </div>                    
-	                  </a>
-	               </div>	               
-	        	</div> <!-- /folio-item -->
-
-	        	<div class="bgrid folio-item">
-	               <div class="item-wrap">
-	               	<img src="images/portfolio/quakr.png" alt="Quakr Project">
-	               	<a href="#modal-02" class="overlay">              		                  
-	                     <div class="folio-item-table">
-	                     	<div class="folio-item-cell">
-	                     		<h3 class="folio-title">Quakr</h3>	     					    
-		     					    	<span class="folio-types">
-		     					       	  Web Development
-		     					      </span>		     		
-		     					   </div> 	                      	
-	                     </div>                    
-	                  </a>
-	               </div>
-	        	</div> <!-- /folio-item -->
-
-	            <div class="bgrid folio-item">
-	               <div class="item-wrap">
-	               	<img src="images/portfolio/samsung.png" alt="Smart Mirror Project">
-	                  <a href="#modal-03" class="overlay">             		                  
-	                     <div class="folio-item-table">
-	                     	<div class="folio-item-cell">
-	                     		<h3 class="folio-title">Samsung Smart Mirror</h3>	     					    
-		     					    	<span class="folio-types">
-		     					       	  Embedded System
-		     					      </span>		     		
-		     					   </div> 	                      	
-	                     </div>                    
-	                  </a>
-	               </div>
-	        	</div> <!-- /folio-item -->
-
-	            <div class="bgrid folio-item">
-	               <div class="item-wrap">
-	               	<img src="images/portfolio/studdies.png" alt="Studdies Project">
-	                  <a href="#modal-04" class="overlay">                  	                 
-	                     <div class="folio-item-table">
-	                     	<div class="folio-item-cell">
-	                     		<h3 class="folio-title">Studdies</h3>	     					    
-		     					    	<span class="folio-types">
-		     					       	  Entrepreneurship
-		     					      </span>		     		
-		     					   </div>  	                      	
-	                     </div>                    
-	                  </a>
-	               </div>
-	        	</div> <!-- /folio-item -->     
-
-	        		
-	            <!-- modal popups - begin
-				============================================================= -->
-				<div id="modal-05" class="popup-modal slider mfp-hide">	
-
-					<div class="media">
-						<img src="images/portfolio/sudokuSolver.mp4" alt="Sudoku Solver" />
-					</div>      	
-
-				  <div class="description-box">
-					 <h4>Sudoku Solver</h4>		      
-					 <p> Simulating sudoku solver backtracking algorithm with JavaScript, HTML, and CSS. <a href="https://quang-dang.github.io/sudokuSolver/" target="_blank" style="color: blue;">Check it out! </a></p>
-					 <a href="https://github.com/quang-dang/sudokuSolver" target="_blank"><i class="fa fa-github-square"></i></a>
-				   
-
-					 <div class="categories">Web Development</div>			               
-				  </div>
-
-				<div class="link-box">
-				   <a href="https://www.github.com/quang-dang/sudokuSolver" target="_blank">Details</a>
-					 <a href="#" class="popup-modal-dismiss">Close</a>
-				</div>	
-				
-				<div id="modal-06" class="popup-modal slider mfp-hide">	
-
-					<div class="media">
-						<img src="images/portfolio/wordleHelper.mp4" alt="Wordle Helper" />
-					</div>      	
-
-				  <div class="description-box">
-					 <h4>Wordle Helper</h4>		      
-					 <p> A wordle helper that lets you pick suggested words based on given clues with JavaScript, HTML, and CSS. <a href="https://quang-dang.github.io/wordleHelper" target="_blank" style="color: blue;">Check it out! </a></p>
-					 <a href="https://github.com/quang-dang/wordleHelper" target="_blank"><i class="fa fa-github-square"></i></a>
-				   
-
-					 <div class="categories">Web Development</div>			               
-				  </div>
-
-				<div class="link-box">
-				   <a href="https://www.github.com/quang-dang/wordleHelper" target="_blank">Details</a>
-					 <a href="#" class="popup-modal-dismiss">Close</a>
-				</div>	
-
-			  </div> <!-- /modal-01 -->
-	            <div id="modal-01" class="popup-modal slider mfp-hide">	
-
-				     	<div class="media">
-				     		<img src="images/portfolio/sudoku.png" alt="" />
-				     	</div>      	
-
-					   <div class="description-box">
-					      <h4>Sudoku</h4>		      
-						  <p> A sudoku game with HTML, CSS, and JavaScript. <a href="https://quang-dang.github.io/sudoku/" target="_blank" style="color: blue;">Let's play! </a></p>
-						  <a href="https://github.com/quang-dang/sudoku" target="_blank"><i class="fa fa-github-square"></i></a>
-						
-
-					      <div class="categories">Web Development</div>			               
-					   </div>
-
-			         <div class="link-box">
-			            <a href="https://www.github.com/quang-dang/sudoku" target="_blank">Details</a>
-					      <a href="#" class="popup-modal-dismiss">Close</a>
-			         </div>		      
-
-				   </div> <!-- /modal-01 -->
-
-				   <div id="modal-02" class="popup-modal slider mfp-hide">	
-
-				     	<div class="media">
-				     		<img src="images/portfolio/quakr.png" alt="" />
-				     	</div>      	
-
-					   <div class="description-box">
-					      <h4>Quakr</h4>		      
-					      <p>A Twitter-like web app that was built with Ruby on Rails.</p>
-						  <a href="https://github.com/quang-dang/quakr" target="_blank"><i class="fa fa-github-square"></i></a>
-					      <div class="categories">Web Development</div>			               
-					   </div>
-
-			         <div class="link-box">
-			            <a href="https://github.com/quang-dang/quakr" target="_blank">Details</a>
-					      <a href="#" class="popup-modal-dismiss">Close</a>
-			         </div>		      
-
-				   </div> <!-- /modal-02 -->
-
-				   <div id="modal-03" class="popup-modal slider mfp-hide">	
-
-				     	<div class="media">
-				     		<img src="images/portfolio/samsung.png" alt="Smart Mirror Project" />
-				     	</div>      	
-
-					   <div class="description-box">
-					      <h4>Samsung Smart Mirror</h4>		      
-					      <p>Samsung InTone Mirror boosts your confidence and makes you look better than ever. Using the latest RGB sensors and LEDs, the Samsung InTone Mirror automatically adjusts its color and brightness to give you that perfect lighting condition. </p>
- 
-						   <p>Samsung InTone Mirror is built in a collaboration of an electrical engineering team, a marketing team, and a design team.</p>
-						   <p>We designed, built, and programmed a prototype circuit board using the Atmega328p microcontroller, AVR
-							toolchain, and C programming language.
-							<a href="https://docs.google.com/presentation/d/1f-bhvj7xX50fVtQdBN3_YKyz9iYPtBwDS8BCIehGnZk/edit#slide=id.p3" target="_blank" style="color: blue;">Check out our presentation deck!</a>
-							</p>
-							<a href="https://github.com/quang-dang/ee459" target="_blank"><i class="fa fa-github-square"></i></a>
-					      <div class="categories">Embedded System</div>			               
-					   </div>
-
-			         <div class="link-box">
-			            <a href="https://docs.google.com/presentation/d/1f-bhvj7xX50fVtQdBN3_YKyz9iYPtBwDS8BCIehGnZk/edit#slide=id.p3" target="_blank">Details</a>
-					      <a href="#" class="popup-modal-dismiss">Close</a>
-			         </div>		      
-
-				   </div> <!-- /modal-03 -->
-
-				   <div id="modal-04" class="popup-modal slider mfp-hide">	
-						<video class="media fluid-video-wrapper" controls>
-							<source src="images/portfolio/Studdies.mp4" type="video/mp4">
-						</video>    	
-
-					   <div class="description-box">
-					      <h4>Studdies</h4>		      
-						  <p>While the digital market is infested with social and dating apps, there is a lack of products that target to connect students specifically. Studdies is here to change that. Studdies will enable students to connect to study together, improving both their academic lives and social lives.  We estimated that Studdies could earn $2 million in the first 2 years. </p>
-						  <p>Studdies is a tech venture idea that was developed by 4 USC students. We ideated, defined and refined product features and market strategies through iterations of customer discovery interviews.
-						  <a href="https://docs.google.com/presentation/d/1s9etaQh-xzvxFjrRRE0c0LyDXDI5fy8l4KAKA5CrJG0/edit" target="_blank" style="color:blue">Check out our presentation deck!</a>
-						  </p>
-					      <div class="categories">Entrepreneurship</div>			               
-					   </div>
-
-			         <div class="link-box">
-			            <a href="https://docs.google.com/presentation/d/1s9etaQh-xzvxFjrRRE0c0LyDXDI5fy8l4KAKA5CrJG0/edit" target="_blank">Details</a>
-					      <a href="#" class="popup-modal-dismiss">Close</a>
-			         </div>		      
-
-				   </div> <!-- /modal-04 -->
-
-				   <!-- modal popups - end
-	            ============================================================= -->
-
-	         </div> <!-- /portfolio-wrapper --> 
-
-   		</div>  <!-- /twelve -->   
-
-   	</div> <!-- /portfolio-content --> 
-		
-	</section> <!-- /portfolio --> 
-	
-   <!-- contact
-   ================================================== -->
-	<section id="contact">
-
-		<div class="row section-intro">
-   		<div class="col-twelve">
-
-   			<h5>Contact</h5>
-   			<h1>I'd Love To Hear From You.</h1>
-
-   		</div> 
-   	</div> <!-- /section-intro -->
-
-   	<div class="row contact-info">
-
-   		<div class="col-six tab-full">
-
-   			<div class="icon">
-   				<i class="icon-pin"></i>
-   			</div>
-
-   			<h5>Where to find me</h5>
-
-   			<p>
-            New York, NY
-            </p>
-
-   		</div>
-
-   		<div class="col-six tab-full collapse">
-
-   			<div class="icon">
-   				<i class="icon-mail"></i>
-   			</div>
-
-   			<h5>Email Me At</h5>
-
-   			<p>quangwdang@gmail.com	   
-			   </p>
-
-   		</div>
-   		
-   	</div> <!-- /contact-info -->
-		
-	</section> <!-- /contact -->
-
-
-   <!-- footer
-   ================================================== -->
-
-   <footer>
-     	<div class="row">
-
-     		<div class="col-six tab-full pull-right social">
-
-     			<ul class="footer-social">        
-					<li><a href="https://github.com/quang-dang" target="_blank"><i class="fa fa-github"></i></a></li>
-			   </ul> 
-	      		
-	      </div>
-
-      	<div class="col-six tab-full">
-	      	<div class="copyright">
-		        	<span>© Copyright Kards 2016.</span> 
-		        	<span>Design by <a href="http://www.styleshout.com/">styleshout</a></span>	         	
-		         </div>		                  
-	      	</div>
-
-	      	<div id="go-top">
-		         <a class="smoothscroll" title="Back to Top" href="#top"><i class="fa fa-long-arrow-up"></i></a>
-		      </div>
-
-      	</div> <!-- /row -->     	
-   </footer>  
-
-   <div id="preloader"> 
-    	<div id="loader"></div>
-   </div> 
-
-   <!-- Java Script
-   ================================================== --> 
-   <script src="js/jquery-2.1.3.min.js"></script>
-   <script src="js/plugins.js"></script>
-   <script src="js/main.js"></script>
-
+<body>
+
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="images/logo1.png" alt="">Quang Dang</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="grid-bg"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Android · Camera · Rendering · Performance</span>
+        <h1>Hi, I'm Quang.<br><span class="grad">I build fast Android experiences.</span></h1>
+        <p class="lede">Android software engineer in New York, focused on camera, rendering and performance. Most recently at Meta, building AI glasses integrations and real-time avatars.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#experience">See my work</a>
+          <a class="btn btn-ghost" href="https://github.com/quang-dang" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="images/profile.jpg" alt="Portrait of Quang Dang">
+        <div class="badge">Currently<small>Software Engineer, Android · Airtable</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="block" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">About</div>
+          <h2>Technology that helps people focus on what matters.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="card reveal">
+            <p class="big">I'm an Android software engineer focused on camera, rendering and performance work, with experience across big tech companies and enterprise IT.</p>
+            <p>I'm passionate about leveraging technology to change the world one step at a time, from automating daily tasks so people can focus on what matters, to building new systems that enable new workflows. On top of my skills, I'm a fast learner.</p>
+            <div class="facts">
+              <div class="fact"><b>90%</b><span>lower media loading latency at Meta</span></div>
+              <div class="fact"><b>Top 1%</b><span>Meta Privacy Program, 2023</span></div>
+              <div class="fact"><b>4</b><span>U.S. refineries digitized at Chevron</span></div>
+            </div>
+          </div>
+          <div class="card reveal">
+            <div class="skill-group">
+              <h3>Android</h3>
+              <div class="chips"><span class="chip">Jetpack Compose</span><span class="chip">Camera2</span><span class="chip">Android SDK</span><span class="chip">AOSP</span><span class="chip">AIDL</span><span class="chip">SQLite</span><span class="chip">Gradle</span></div>
+            </div>
+            <div class="skill-group">
+              <h3>Languages</h3>
+              <div class="chips"><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Hack</span><span class="chip">C#</span><span class="chip">SQL</span></div>
+            </div>
+            <div class="skill-group">
+              <h3>Backend and practices</h3>
+              <div class="chips"><span class="chip">AWS (CDK, DynamoDB)</span><span class="chip">Azure Cosmos DB</span><span class="chip">GraphQL</span><span class="chip">SDK development</span><span class="chip">Performance optimization</span><span class="chip">A/B testing</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tight" id="experience">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Experience</div>
+          <h2>Where I've worked.</h2>
+        </div>
+        <div class="timeline">
+
+          <article class="card job reveal">
+            <div class="when">Mar 2026 – Present<br><span class="now">Current</span></div>
+            <div>
+              <h3>Software Engineer, Android</h3>
+              <div class="org">Airtable</div>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="when">Jun 2021 – Dec 2025</div>
+            <div>
+              <h3>Senior Android Software Engineer</h3>
+              <div class="org">Meta</div>
+              <div class="project">
+                <h4>AI Glasses Integrations <small>Apr 2025 – Dec 2025</small></h4>
+                <ul>
+                  <li>Led a Jetpack Compose virtual display manager that renders Strava and Garmin fitness overlays onto photos and videos in the Meta AI app.</li>
+                  <li>Cut workout-media loading latency by 90% by redesigning the caching strategy and batching SQLite queries.</li>
+                  <li>Built deterministic Android E2E test infrastructure with custom Jest plugins, improving test reliability and CI signal.</li>
+                </ul>
+              </div>
+              <div class="project">
+                <h4>Codec Avatar Platform <small>Jan 2024 – Mar 2025</small></h4>
+                <ul>
+                  <li>Tech lead for the Android Codec Avatar client, delivering prototypes for real-time avatars on 2D surfaces and inside third-party apps on Oculus Quest.</li>
+                  <li>Architected a low-latency Camera2 and Jetpack Compose rendering framework that lets external developers embed avatars in Android apps.</li>
+                  <li>Designed a Codec Avatars Camera Service with Android, hardware and platform teams, rendering avatars through AOSP hardware abstraction layers using AIDL.</li>
+                </ul>
+              </div>
+              <div class="project">
+                <h4>Facebook Lite Creation <small>Jun 2021 – Dec 2023 · Senior Software Engineer</small></h4>
+                <ul>
+                  <li>Shipped multiple 0 to 1 photo and video creation features for feed, stories and reels, built for users in emerging markets on constrained networks.</li>
+                  <li>Led the Android 14 migration for granular media permissions, keeping compliance while minimizing user friction.</li>
+                  <li>Recognized in the top 1% of Meta's Privacy Program (2023).</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="when">Oct 2020 – May 2021</div>
+            <div>
+              <h3>Software Development Engineer II</h3>
+              <div class="org">Amazon · Just Walk Out</div>
+              <ul>
+                <li>Built low-latency Java backend services for fraud detection in cashierless stores, including GDPR and Strong Customer Authentication compliance for the European launch.</li>
+              </ul>
+              <div class="tags"><span>Java</span><span>AWS</span><span>DynamoDB</span></div>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="when">Jul 2018 – Jul 2020</div>
+            <div>
+              <h3>Software Engineer</h3>
+              <div class="org">Chevron · Downstream Chemicals IT</div>
+              <ul>
+                <li>Built .NET MVC and NativeScript/Angular apps that digitized workflows at four U.S. refineries, cutting load times 60% and data-fetch times 70%.</li>
+                <li>Used Agile methodology in a Scrum team to develop product features through rapid iterations.</li>
+              </ul>
+              <div class="tags"><span>.NET MVC</span><span>NativeScript</span><span>Angular</span><span>REST API</span><span>NoSQL</span><span>Azure</span></div>
+            </div>
+          </article>
+
+          <article class="card job reveal">
+            <div class="when">May 2013 – Jun 2018</div>
+            <div>
+              <h3>Operations Lead</h3>
+              <div class="org">Disneyland Resort</div>
+              <ul>
+                <li>Managed the daily operations of 6 to 9 quick-service restaurants across different theme lands.</li>
+                <li>Managed cross-functional teams to deliver exceptional guest service that exceeded guests' expectations.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-head reveal" style="margin: 64px 0 24px;">
+          <div class="kicker">Education</div>
+        </div>
+        <div class="edu">
+          <div class="card reveal">
+            <div class="when">Aug 2015 – Jun 2018</div>
+            <h3>B.S. Electrical Engineering</h3>
+            <div class="org">University of Southern California</div>
+            <p>Electrical engineering courses with a focus on embedded systems.</p>
+          </div>
+          <div class="card reveal">
+            <div class="when">Jun 2017</div>
+            <h3>Summer Venture in Management Program</h3>
+            <div class="org">Harvard Business School</div>
+            <p>Selected as one of 168 students nationwide for a one-week residential business program, based on leadership and academic achievement. Studied 14 business cases on creative industries marketing, entrepreneurship, human capital strategy and national economic policy.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tight" id="projects">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="kicker">Projects</div>
+          <h2>Things I've built.</h2>
+        </div>
+        <div class="projects">
+
+          <article class="card proj reveal">
+            <div class="media"><video src="images/portfolio/wordleHelper.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Wordle Helper demo"></video></div>
+            <div class="body">
+              <div class="type">Web</div>
+              <h3>Wordle Helper</h3>
+              <p>Pick suggested words based on the clues you have so far. Built with JavaScript, HTML and CSS.</p>
+              <div class="links">
+                <a class="primary" href="https://quang-dang.github.io/wordleHelper" target="_blank" rel="noopener">Try it</a>
+                <a href="https://github.com/quang-dang/wordleHelper" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <div class="media"><video src="images/portfolio/sudokuSolver.mp4" muted loop playsinline autoplay preload="metadata" aria-label="Sudoku Solver demo"></video></div>
+            <div class="body">
+              <div class="type">Web · Algorithms</div>
+              <h3>Sudoku Solver</h3>
+              <p>A visual simulation of the backtracking algorithm solving a sudoku, in JavaScript, HTML and CSS.</p>
+              <div class="links">
+                <a class="primary" href="https://quang-dang.github.io/sudokuSolver/" target="_blank" rel="noopener">Try it</a>
+                <a href="https://github.com/quang-dang/sudokuSolver" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <div class="media"><img src="images/portfolio/sudoku.png" alt="Sudoku game screenshot" loading="lazy"></div>
+            <div class="body">
+              <div class="type">Web</div>
+              <h3>Sudoku</h3>
+              <p>A playable sudoku game built with HTML, CSS and JavaScript.</p>
+              <div class="links">
+                <a class="primary" href="https://quang-dang.github.io/sudoku/" target="_blank" rel="noopener">Play</a>
+                <a href="https://github.com/quang-dang/sudoku" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <div class="media"><img src="images/portfolio/samsung.png" alt="Samsung InTone Mirror prototype" loading="lazy"></div>
+            <div class="body">
+              <div class="type">Embedded systems</div>
+              <h3>Samsung InTone Mirror</h3>
+              <p>A smart mirror that adjusts its color and brightness with RGB sensors and LEDs. We designed, built and programmed the prototype board on an ATmega328P in C, together with marketing and design teams.</p>
+              <div class="links">
+                <a class="primary" href="https://docs.google.com/presentation/d/1f-bhvj7xX50fVtQdBN3_YKyz9iYPtBwDS8BCIehGnZk/edit#slide=id.p3" target="_blank" rel="noopener">Deck</a>
+                <a href="https://github.com/quang-dang/ee459" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <div class="media"><img src="images/portfolio/quakr.png" alt="Quakr screenshot" loading="lazy"></div>
+            <div class="body">
+              <div class="type">Web</div>
+              <h3>Quakr</h3>
+              <p>A Twitter-like web app built with Ruby on Rails.</p>
+              <div class="links">
+                <a href="https://github.com/quang-dang/quakr" target="_blank" rel="noopener">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card proj reveal">
+            <div class="media"><img src="images/portfolio/studdies.png" alt="Studdies concept" loading="lazy"></div>
+            <div class="body">
+              <div class="type">Entrepreneurship</div>
+              <h3>Studdies</h3>
+              <p>A venture idea from four USC students to help students connect and study together, refined through rounds of customer discovery interviews.</p>
+              <div class="links">
+                <a class="primary" href="https://docs.google.com/presentation/d/1s9etaQh-xzvxFjrRRE0c0LyDXDI5fy8l4KAKA5CrJG0/edit" target="_blank" rel="noopener">Deck</a>
+                <a href="images/portfolio/Studdies.mp4" target="_blank" rel="noopener">Video</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="block tight" id="contact">
+      <div class="wrap">
+        <div class="card contact reveal">
+          <div class="kicker">Contact</div>
+          <h2>Let's talk.</h2>
+          <p>I'm based in New York, NY. The fastest way to reach me is email.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:quangwdang@gmail.com">quangwdang@gmail.com</a>
+            <a class="btn btn-ghost" href="https://github.com/quang-dang" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Quang Dang</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('js');
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Fade cards in as they scroll into view.
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+    // Highlight the nav link for the section in view.
+    var links = document.querySelectorAll('.nav ul a');
+    var sections = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute('href')); });
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY + 120, current = -1;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= y) current = i; });
+      links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+    }, { passive: true });
+  </script>
 </body>
-
 </html>
