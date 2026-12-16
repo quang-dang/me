@@ -177,6 +177,12 @@
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tags span { font-size: 12px; font-family: var(--mono); color: var(--muted); background: var(--surface-2); padding: 3px 8px; border-radius: 6px; }
 
+    .job .org { margin-bottom: 0; }
+    .job .teams { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .job .teams li { display: inline-flex; align-items: baseline; gap: 8px; margin: 0; padding: 7px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--text); }
+    .teams small { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+    .job { align-items: center; }
+
     .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .edu .card { padding: 24px 28px; }
     .edu h3 { margin: 4px 0 0; font-size: 18px; }
@@ -340,30 +346,11 @@
             <div>
               <h3>Senior Android Software Engineer</h3>
               <div class="org">Meta</div>
-              <div class="project">
-                <h4>AI Glasses Integrations <small>Apr 2025 – Dec 2025</small></h4>
-                <ul>
-                  <li>Led a Jetpack Compose virtual display manager that renders Strava and Garmin fitness overlays onto photos and videos in the Meta AI app.</li>
-                  <li>Cut workout-media loading latency by 90% by redesigning the caching strategy and batching SQLite queries.</li>
-                  <li>Built deterministic Android E2E test infrastructure with custom Jest plugins, improving test reliability and CI signal.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <h4>Codec Avatar Platform <small>Jan 2024 – Mar 2025</small></h4>
-                <ul>
-                  <li>Tech lead for the Android Codec Avatar client, delivering prototypes for real-time avatars on 2D surfaces and inside third-party apps on Oculus Quest.</li>
-                  <li>Architected a low-latency Camera2 and Jetpack Compose rendering framework that lets external developers embed avatars in Android apps.</li>
-                  <li>Designed a Codec Avatars Camera Service with Android, hardware and platform teams, rendering avatars through AOSP hardware abstraction layers using AIDL.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <h4>Facebook Lite Creation <small>Jun 2021 – Dec 2023 · Senior Software Engineer</small></h4>
-                <ul>
-                  <li>Shipped multiple 0 to 1 photo and video creation features for feed, stories and reels, built for users in emerging markets on constrained networks.</li>
-                  <li>Led the Android 14 migration for granular media permissions, keeping compliance while minimizing user friction.</li>
-                  <li>Recognized in the top 1% of Meta's Privacy Program (2023).</li>
-                </ul>
-              </div>
+              <ul class="teams">
+                <li><span>AI Glasses Integrations</span><small>Apr 2025 – Dec 2025</small></li>
+                <li><span>Codec Avatar Platform</span><small>Jan 2024 – Mar 2025</small></li>
+                <li><span>Facebook Lite Creation</span><small>Jun 2021 – Dec 2023</small></li>
+              </ul>
             </div>
           </article>
 
@@ -371,11 +358,10 @@
             <div class="when">Oct 2020 – May 2021</div>
             <div>
               <h3>Software Development Engineer II</h3>
-              <div class="org">Amazon · Just Walk Out</div>
-              <ul>
-                <li>Built low-latency Java backend services for fraud detection in cashierless stores, including GDPR and Strong Customer Authentication compliance for the European launch.</li>
+              <div class="org">Amazon</div>
+              <ul class="teams">
+                <li><span>Just Walk Out</span></li>
               </ul>
-              <div class="tags"><span>Java</span><span>AWS</span><span>DynamoDB</span></div>
             </div>
           </article>
 
@@ -383,12 +369,10 @@
             <div class="when">Jul 2018 – Jul 2020</div>
             <div>
               <h3>Software Engineer</h3>
-              <div class="org">Chevron · Downstream Chemicals IT</div>
-              <ul>
-                <li>Built .NET MVC and NativeScript/Angular apps that digitized workflows at four U.S. refineries, cutting load times 60% and data-fetch times 70%.</li>
-                <li>Used Agile methodology in a Scrum team to develop product features through rapid iterations.</li>
+              <div class="org">Chevron</div>
+              <ul class="teams">
+                <li><span>Downstream Chemicals IT</span></li>
               </ul>
-              <div class="tags"><span>.NET MVC</span><span>NativeScript</span><span>Angular</span><span>REST API</span><span>NoSQL</span><span>Azure</span></div>
             </div>
           </article>
 
@@ -397,10 +381,6 @@
             <div>
               <h3>Operations Lead</h3>
               <div class="org">Disneyland Resort</div>
-              <ul>
-                <li>Managed the daily operations of 6 to 9 quick-service restaurants across different theme lands.</li>
-                <li>Managed cross-functional teams to deliver exceptional guest service that exceeded guests' expectations.</li>
-              </ul>
             </div>
           </article>
         </div>
