@@ -70,7 +70,7 @@
     }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
     .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
     .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
     .nav ul a {
       color: var(--hero-muted); text-decoration: none; font-size: 15px; font-weight: 500;
@@ -110,9 +110,13 @@
       padding: 6px 12px; border-radius: 999px;
     }
     .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .hero h1 { font-size: clamp(42px, 6.4vw, 74px); line-height: 1.05; letter-spacing: -.035em; margin: 22px 0 18px; font-weight: 800; }
+    .hero h1 { font-size: clamp(42px, 6.4vw, 74px); line-height: 1.05; letter-spacing: -.035em; margin: 0 0 18px; font-weight: 800; }
     .hero h1 .grad { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .hero p.lede { font-size: 19px; color: var(--hero-muted); max-width: 560px; margin: 0 0 32px; }
+    .hero p.lede { font-size: 19px; color: var(--hero-muted); max-width: 560px; margin: 0 0 22px; }
+    .roles { margin: 0 0 32px; display: grid; gap: 8px; font-size: 16px; }
+    .roles div { display: flex; gap: 12px; align-items: baseline; }
+    .roles dt { min-width: 76px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .roles dd { margin: 0; color: var(--hero-text); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
@@ -176,6 +180,12 @@
     .project h4 small { font-weight: 500; color: var(--muted); font-size: 13px; font-family: var(--mono); }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
     .tags span { font-size: 12px; font-family: var(--mono); color: var(--muted); background: var(--surface-2); padding: 3px 8px; border-radius: 6px; }
+
+    .job .org { margin-bottom: 0; }
+    .job .teams { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .job .teams li { display: inline-flex; align-items: baseline; gap: 8px; margin: 0; padding: 7px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); font-size: 15px; font-weight: 600; color: var(--text); }
+    .teams small { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--muted); }
+    .job { align-items: center; }
 
     .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .edu .card { padding: 24px 28px; }
@@ -252,7 +262,7 @@
 
   <nav class="nav" aria-label="Main">
     <div class="wrap">
-      <a class="brand" href="#top"><img src="images/logo1.png" alt="">Quang Dang</a>
+      <a class="brand" href="#top"><img src="images/headshot.jpg" alt="">Quang Dang</a>
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
@@ -266,9 +276,12 @@
     <div class="grid-bg"></div>
     <div class="wrap">
       <div>
-        <span class="eyebrow"><span class="dot"></span>Android · Camera · Rendering · Performance</span>
-        <h1>Hi, I'm Quang.<br><span class="grad">I build fast Android experiences.</span></h1>
-        <p class="lede">Android software engineer in New York, focused on camera, rendering and performance. Most recently at Meta, building AI glasses integrations and real-time avatars.</p>
+        <h1>Hi, I'm Quang.<br><span class="grad">I am a mobile engineer.</span></h1>
+        <p class="lede">I love pushing the boundaries of mobile engineering, especially now that AI is changing what our devices can do. Bringing AI to the hardware people carry every day opens up new ways to create, explore and imagine.</p>
+        <dl class="roles">
+          <div><dt>Currently</dt><dd>Android software engineer at Airtable</dd></div>
+          <div><dt>Past</dt><dd>Meta Reality Labs, wearables</dd></div>
+        </dl>
         <div class="actions">
           <a class="btn btn-primary" href="#experience">See my work</a>
           <a class="btn btn-ghost" href="https://github.com/quang-dang" target="_blank" rel="noopener">
@@ -278,8 +291,7 @@
         </div>
       </div>
       <div class="portrait">
-        <img src="images/profile.jpg" alt="Portrait of Quang Dang">
-        <div class="badge">Currently<small>Software Engineer, Android · Airtable</small></div>
+        <img src="images/headshot.jpg" alt="Portrait of Quang Dang">
       </div>
     </div>
   </header>
@@ -340,30 +352,11 @@
             <div>
               <h3>Senior Android Software Engineer</h3>
               <div class="org">Meta</div>
-              <div class="project">
-                <h4>AI Glasses Integrations <small>Apr 2025 – Dec 2025</small></h4>
-                <ul>
-                  <li>Led a Jetpack Compose virtual display manager that renders Strava and Garmin fitness overlays onto photos and videos in the Meta AI app.</li>
-                  <li>Cut workout-media loading latency by 90% by redesigning the caching strategy and batching SQLite queries.</li>
-                  <li>Built deterministic Android E2E test infrastructure with custom Jest plugins, improving test reliability and CI signal.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <h4>Codec Avatar Platform <small>Jan 2024 – Mar 2025</small></h4>
-                <ul>
-                  <li>Tech lead for the Android Codec Avatar client, delivering prototypes for real-time avatars on 2D surfaces and inside third-party apps on Oculus Quest.</li>
-                  <li>Architected a low-latency Camera2 and Jetpack Compose rendering framework that lets external developers embed avatars in Android apps.</li>
-                  <li>Designed a Codec Avatars Camera Service with Android, hardware and platform teams, rendering avatars through AOSP hardware abstraction layers using AIDL.</li>
-                </ul>
-              </div>
-              <div class="project">
-                <h4>Facebook Lite Creation <small>Jun 2021 – Dec 2023 · Senior Software Engineer</small></h4>
-                <ul>
-                  <li>Shipped multiple 0 to 1 photo and video creation features for feed, stories and reels, built for users in emerging markets on constrained networks.</li>
-                  <li>Led the Android 14 migration for granular media permissions, keeping compliance while minimizing user friction.</li>
-                  <li>Recognized in the top 1% of Meta's Privacy Program (2023).</li>
-                </ul>
-              </div>
+              <ul class="teams">
+                <li><span>AI Glasses Integrations</span><small>Apr 2025 – Dec 2025</small></li>
+                <li><span>Codec Avatar Platform</span><small>Jan 2024 – Mar 2025</small></li>
+                <li><span>Facebook Lite Creation</span><small>Jun 2021 – Dec 2023</small></li>
+              </ul>
             </div>
           </article>
 
@@ -371,11 +364,10 @@
             <div class="when">Oct 2020 – May 2021</div>
             <div>
               <h3>Software Development Engineer II</h3>
-              <div class="org">Amazon · Just Walk Out</div>
-              <ul>
-                <li>Built low-latency Java backend services for fraud detection in cashierless stores, including GDPR and Strong Customer Authentication compliance for the European launch.</li>
+              <div class="org">Amazon</div>
+              <ul class="teams">
+                <li><span>Just Walk Out</span></li>
               </ul>
-              <div class="tags"><span>Java</span><span>AWS</span><span>DynamoDB</span></div>
             </div>
           </article>
 
@@ -383,12 +375,10 @@
             <div class="when">Jul 2018 – Jul 2020</div>
             <div>
               <h3>Software Engineer</h3>
-              <div class="org">Chevron · Downstream Chemicals IT</div>
-              <ul>
-                <li>Built .NET MVC and NativeScript/Angular apps that digitized workflows at four U.S. refineries, cutting load times 60% and data-fetch times 70%.</li>
-                <li>Used Agile methodology in a Scrum team to develop product features through rapid iterations.</li>
+              <div class="org">Chevron</div>
+              <ul class="teams">
+                <li><span>Downstream Chemicals IT</span></li>
               </ul>
-              <div class="tags"><span>.NET MVC</span><span>NativeScript</span><span>Angular</span><span>REST API</span><span>NoSQL</span><span>Azure</span></div>
             </div>
           </article>
 
@@ -397,10 +387,6 @@
             <div>
               <h3>Operations Lead</h3>
               <div class="org">Disneyland Resort</div>
-              <ul>
-                <li>Managed the daily operations of 6 to 9 quick-service restaurants across different theme lands.</li>
-                <li>Managed cross-functional teams to deliver exceptional guest service that exceeded guests' expectations.</li>
-              </ul>
             </div>
           </article>
         </div>
